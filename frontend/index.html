@@ -1,0 +1,30 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cloud Crew</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- IBM Plex: drawn for a technology company's own technical documentation, which is
+     exactly what this interface is pretending to be. Condensed for labels, mono for
+     every number the ship measures. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:ital,wght@0,400;0,600;0,700;1,400&family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+<link rel="stylesheet" href="/style.css">
+
+<div id="game"></div>
+
+<!-- Room task panels mount here. DOM rather than canvas: real API output deserves
+     selectable, scrollable, copy-pasteable text. -->
+<div id="panel-root" hidden></div>
+
+<!-- UNDER THE HOOD. Not a debug view -- the whole point of the game. -->
+<div id="hood-overlay" hidden></div>
+
+<!-- The ship map, on M. Drawn from the same MAP the scene builds from. -->
+<div id="map-overlay" hidden></div>
+
+<div id="small-screen">
+  <h1>This ship needs a keyboard</h1>
+  <p>Cloud Crew is walked with WASD. Come back on a laptop, crewmate.</p>
+</div>
+
+<script src="/vendor/phaser.min.js"></script>
+<script type="module" src="/js/main.js"></script>

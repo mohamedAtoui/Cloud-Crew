@@ -1,0 +1,317 @@
+{
+  "arrow": {
+    "col": 5,
+    "h": 185,
+    "row": 1,
+    "sheet": "tileset.png",
+    "w": 155
+  },
+  "badge_desk": {
+    "col": 1,
+    "h": 159,
+    "row": 5,
+    "sheet": "components.png",
+    "w": 275
+  },
+  "console_desk": {
+    "col": 0,
+    "h": 176,
+    "row": 5,
+    "sheet": "components.png",
+    "w": 292
+  },
+  "crate_cyan": {
+    "col": 0,
+    "h": 145,
+    "row": 4,
+    "sheet": "components.png",
+    "w": 135
+  },
+  "crate_orange": {
+    "col": 1,
+    "h": 145,
+    "row": 4,
+    "sheet": "components.png",
+    "w": 135
+  },
+  "crate_purple": {
+    "col": 2,
+    "h": 146,
+    "row": 4,
+    "sheet": "components.png",
+    "w": 133
+  },
+  "crew_blue": {
+    "col": 0,
+    "h": 169,
+    "row": 0,
+    "sheet": "components.png",
+    "w": 147
+  },
+  "crew_lime": {
+    "col": 2,
+    "h": 167,
+    "row": 0,
+    "sheet": "components.png",
+    "w": 142
+  },
+  "crew_orange": {
+    "col": 3,
+    "h": 167,
+    "row": 0,
+    "sheet": "components.png",
+    "w": 142
+  },
+  "crew_red": {
+    "col": 1,
+    "h": 167,
+    "row": 0,
+    "sheet": "components.png",
+    "w": 142
+  },
+  "door_h": {
+    "col": 0,
+    "h": 189,
+    "row": 1,
+    "sheet": "tileset.png",
+    "w": 344
+  },
+  "door_v": {
+    "col": 1,
+    "h": 272,
+    "row": 1,
+    "sheet": "tileset.png",
+    "w": 184
+  },
+  "emblem": {
+    "col": 3,
+    "h": 195,
+    "row": 5,
+    "sheet": "components.png",
+    "w": 195
+  },
+  "floor_grate": {
+    "col": 1,
+    "h": 221,
+    "row": 0,
+    "sheet": "tileset.png",
+    "w": 223
+  },
+  "floor_hex": {
+    "col": 1,
+    "h": 180,
+    "row": 2,
+    "sheet": "components.png",
+    "w": 184
+  },
+  "floor_plate": {
+    "col": 0,
+    "h": 221,
+    "row": 0,
+    "sheet": "tileset.png",
+    "w": 223
+  },
+  "floor_stripe": {
+    "col": 2,
+    "h": 222,
+    "row": 0,
+    "sheet": "tileset.png",
+    "w": 219
+  },
+  "gauge": {
+    "col": 2,
+    "h": 180,
+    "row": 3,
+    "sheet": "components.png",
+    "w": 235
+  },
+  "hatch_sealed": {
+    "col": 2,
+    "h": 228,
+    "row": 1,
+    "sheet": "tileset.png",
+    "w": 239
+  },
+  "hazard": {
+    "col": 4,
+    "h": 221,
+    "row": 1,
+    "sheet": "tileset.png",
+    "w": 210
+  },
+  "old_door": {
+    "col": 3,
+    "h": 161,
+    "row": 2,
+    "sheet": "components.png",
+    "w": 181
+  },
+  "old_door_sealed": {
+    "col": 4,
+    "h": 166,
+    "row": 2,
+    "sheet": "components.png",
+    "w": 169
+  },
+  "old_floor_plate": {
+    "col": 0,
+    "h": 180,
+    "row": 2,
+    "sheet": "components.png",
+    "w": 198
+  },
+  "prop_beanie": {
+    "col": 6,
+    "h": 97,
+    "row": 0,
+    "sheet": "components.png",
+    "w": 118
+  },
+  "prop_boba": {
+    "col": 5,
+    "h": 116,
+    "row": 1,
+    "sheet": "components.png",
+    "w": 69
+  },
+  "prop_bottle": {
+    "col": 8,
+    "h": 116,
+    "row": 1,
+    "sheet": "components.png",
+    "w": 50
+  },
+  "prop_can": {
+    "col": 6,
+    "h": 101,
+    "row": 1,
+    "sheet": "components.png",
+    "w": 64
+  },
+  "prop_desk": {
+    "col": 2,
+    "h": 172,
+    "row": 5,
+    "sheet": "components.png",
+    "w": 293
+  },
+  "prop_goggles": {
+    "col": 5,
+    "h": 74,
+    "row": 0,
+    "sheet": "components.png",
+    "w": 119
+  },
+  "prop_headphones": {
+    "col": 4,
+    "h": 121,
+    "row": 0,
+    "sheet": "components.png",
+    "w": 135
+  },
+  "prop_knife": {
+    "col": 1,
+    "h": 92,
+    "row": 1,
+    "sheet": "components.png",
+    "w": 124
+  },
+  "prop_mug": {
+    "col": 4,
+    "h": 115,
+    "row": 1,
+    "sheet": "components.png",
+    "w": 92
+  },
+  "prop_phone": {
+    "col": 3,
+    "h": 103,
+    "row": 1,
+    "sheet": "components.png",
+    "w": 93
+  },
+  "prop_raygun": {
+    "col": 0,
+    "h": 94,
+    "row": 1,
+    "sheet": "components.png",
+    "w": 135
+  },
+  "prop_thermos": {
+    "col": 7,
+    "h": 115,
+    "row": 1,
+    "sheet": "components.png",
+    "w": 79
+  },
+  "prop_wrench": {
+    "col": 2,
+    "h": 106,
+    "row": 1,
+    "sheet": "components.png",
+    "w": 99
+  },
+  "reactor_core": {
+    "col": 0,
+    "h": 233,
+    "row": 3,
+    "sheet": "components.png",
+    "w": 260
+  },
+  "server_rack": {
+    "col": 3,
+    "h": 213,
+    "row": 3,
+    "sheet": "components.png",
+    "w": 241
+  },
+  "shelf_unit": {
+    "col": 3,
+    "h": 169,
+    "row": 4,
+    "sheet": "components.png",
+    "w": 633
+  },
+  "terminal_holo": {
+    "col": 1,
+    "h": 216,
+    "row": 3,
+    "sheet": "components.png",
+    "w": 268
+  },
+  "vent": {
+    "col": 3,
+    "h": 221,
+    "row": 1,
+    "sheet": "tileset.png",
+    "w": 213
+  },
+  "wall": {
+    "col": 3,
+    "h": 231,
+    "row": 0,
+    "sheet": "tileset.png",
+    "w": 220
+  },
+  "wall_corner": {
+    "col": 4,
+    "h": 231,
+    "row": 0,
+    "sheet": "tileset.png",
+    "w": 225
+  },
+  "wall_lit": {
+    "col": 2,
+    "h": 143,
+    "row": 2,
+    "sheet": "components.png",
+    "w": 284
+  },
+  "wall_pillar": {
+    "col": 5,
+    "h": 232,
+    "row": 0,
+    "sheet": "tileset.png",
+    "w": 231
+  }
+}
