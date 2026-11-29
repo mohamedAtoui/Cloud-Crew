@@ -13,6 +13,8 @@ The original learning-decks implementation is included.
 Python 3.12. The frontend is plain JavaScript with a bundled Phaser runtime.
 
 ```bash
+git clone https://github.com/mohamedAtoui/Cloud-Crew.git
+cd Cloud-Crew
 uv venv --python 3.12
 uv pip install -r backend/requirements.txt
 cp .env.example .env
