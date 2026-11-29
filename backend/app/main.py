@@ -9,6 +9,8 @@ from fastapi import FastAPI
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 
+from .quotas import SessionQuotaMiddleware
+
 from .rooms import (
     admin, bridge, comms, core, crewlog, database, observatory, reactor,
     storage_bay, vault,
@@ -17,6 +19,7 @@ from .rooms import (
 FRONTEND = pathlib.Path(__file__).resolve().parents[2] / "frontend"
 
 app = FastAPI(title="Cloud Crew", docs_url="/api/docs")
+app.add_middleware(SessionQuotaMiddleware)
 
 
 @app.middleware("http")

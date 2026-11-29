@@ -51,7 +51,7 @@ SAS_USED = "sas_used"
 
 
 def new_id() -> str:
-    return "s-" + secrets.token_hex(4)
+    return "s-" + secrets.token_hex(16)
 
 
 def _now():
@@ -65,6 +65,7 @@ def start(player: str) -> dict:
         "started_at": _now(),
         "finished_at": None,
         "score": 0,
+        "quota_usage": {},
         "rooms_completed": [],
         "resources": {
             GCS_OBJECTS: [],

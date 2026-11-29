@@ -90,7 +90,7 @@ function render(d) {
   const r = d.resources;
   const objects = r.gcs_objects.length
     ? r.gcs_objects.map((o) => `<li>${esc(o.name)} &mdash; ${
-        o.still_exists ? 'still in the bucket' : 'already purged'}</li>`).join('')
+        o.still_exists === null ? 'check unavailable — cleanup not verified' : o.still_exists ? 'still in the bucket' : 'confirmed absent'}</li>`).join('')
     : '<li>none</li>';
 
   const list = (items, empty = 'none') =>
@@ -104,8 +104,8 @@ function render(d) {
     <div class="result">
       <h4>Cloud Storage objects</h4>
       <ul class="mono" style="margin:6px 0 0;padding-left:18px">${objects}</ul>
-      <p class="why">A lifecycle rule deletes everything in that bucket after a day,
-        which is why the ones from an older run read as purged.</p>
+      <p class="why">A one-day lifecycle rule schedules object deletion. Only a successful live listing
+        confirms absence; a failed check stays unknown.</p>
     </div>
     <div class="result">
       <h4>Firestore documents written</h4>
@@ -124,7 +124,7 @@ function render(d) {
     <div class="result">
       <h4>Cloud SQL tables</h4>
       <ul class="mono" style="margin:6px 0 0;padding-left:18px">${
-        list(r.sql_tables.map((t) => `${t.name} — ${t.dropped ? 'dropped' : 'still present'}`),
+        list(r.sql_tables.map((t) => `${t.name} — ${t.dropped ? 'drop recorded' : 'cleanup not recorded'}`),
           'none yet')}</ul>
     </div>`;
 }

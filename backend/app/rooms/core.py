@@ -271,7 +271,7 @@ def session_summary(session_id: str):
 
         res = data.get("resources", {})
         recorded_objects = list(res.get(sessions.GCS_OBJECTS, []))
-        alive: set[str] = set()
+        alive: set[str] | None = None
 
         if recorded_objects and s.bucket:
             try:
@@ -289,16 +289,19 @@ def session_summary(session_id: str):
                     alive = {b.name for b in blobs}
                     op.note = f"{len(alive)} object(s) still present right now"
             except Exception:  # noqa: BLE001 - summary still renders if listing fails
-                alive = set()
+                alive = None
 
         return hood.envelope(
             data={
                 "player": data.get("player"),
                 "score": data.get("score", 0),
                 "rooms_completed": data.get("rooms_completed", []),
+                "quota_usage": data.get("quota_usage", {}),
+                "gcs_cleanup_verified": alive is not None and not alive,
                 "resources": {
                     "gcs_objects": [
-                        {"name": n, "still_exists": n in alive} for n in recorded_objects
+                        {"name": n, "still_exists": (n in alive) if alive is not None else None,
+                         "check_status": "checked" if alive is not None else "unavailable"} for n in recorded_objects
                     ],
                     "sql_tables": [
                         {"name": t, "dropped": t in res.get(sessions.SQL_TABLES_DROPPED, [])}
