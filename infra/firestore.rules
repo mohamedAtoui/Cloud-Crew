@@ -1,0 +1,34 @@
+rules_version = '2';
+
+// The browser reads three collections and writes nothing, ever. Every write in the
+// game goes through the backend, which authenticates with IAM as a per-room service
+// account. Server client libraries bypass these rules by design -- these rules exist
+// to constrain the untrusted half of the game, which is the part running on a player's
+// machine.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Public scoreboard.
+    match /leaderboard/{doc} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    // Crew reports, mirrored live on the in-room screen.
+    match /crew_reports/{doc} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    // Container heartbeats powering the reactor gauge.
+    match /reactor_instances/{doc} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    // Everything else -- sessions, events, admin_secrets -- is server-side only.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

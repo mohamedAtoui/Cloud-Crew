@@ -1,0 +1,11 @@
+.git
+.venv
+.env
+__pycache__
+**/__pycache__
+*.pyc
+scripts
+infra
+*.md
+.claude
+frontend/assets/components.png
