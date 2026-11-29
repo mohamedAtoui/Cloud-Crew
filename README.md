@@ -6,8 +6,7 @@ Postgres, Pub/Sub, BigQuery, logging, or Secret Manager.
 
 The **Under the Hood** panel shows the API method, resource, identity, and latency.
 Unconfigured services report an error; gameplay does not invent cloud successes.
-The original learning-decks branch is now included in this repository's mainline
-cleanup branch.
+The original learning-decks implementation is included.
 
 ## Run locally
 
@@ -28,7 +27,10 @@ for deployment. Running provisioning or gameplay can incur cloud charges.
 
 WASD / arrows to walk, E to use a station, Tab for API traces, M for the ship map,
 and Escape to close a panel. The current game requires a keyboard.
-See [the demo walkthrough](docs/demo.md) for a short operator recording sequence.
+See the [simulated interface walkthrough](docs/demo.md) for a recorded preview
+and a credential-free local demo. Its separate fixture server makes no cloud calls.
+
+![Simulated interface demo — no cloud operations](docs/demo.gif)
 
 ## Enforced limits
 
