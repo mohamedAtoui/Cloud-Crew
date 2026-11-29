@@ -749,3 +749,7 @@ ul.docs em { display: block; margin-top: 2px; font-style: normal; font-size: var
   }
   #small-screen h1 { font: 700 var(--t-title) var(--display); letter-spacing: 0.14em; text-transform: uppercase; }
 }
+
+/* Explicit local fixture mode, separate from the production game. */
+#demo-banner { position: fixed; bottom: 0; inset-inline: 0; z-index: 10000; padding: 10px 16px; background: #f0be57; color: #161821; font: 600 12px 'IBM Plex Mono', monospace; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+#demo-banner button { color: #161821; border-color: #161821; background: transparent; font-size: 11px; padding: 6px 10px; }

@@ -57,6 +57,17 @@ export default class BootScene extends Phaser.Scene {
       state.config = null;
     }
     if (state.config?.firebase) await fb.init(state.config.firebase);
+    if (state.config?.demo) {
+      const banner = document.createElement('aside');
+      banner.id = 'demo-banner';
+      banner.textContent = 'SIMULATED UI DEMO · no Google Cloud calls or billing · Reactor only';
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.textContent = 'Preview Reactor after launch';
+      button.addEventListener('click', () => window.dispatchEvent(new Event('cc:demo-reactor')));
+      banner.appendChild(button);
+      document.body.appendChild(banner);
+    }
 
     // Phaser rasterises text at creation time, so the webfont has to be in before any
     // scene draws a label -- otherwise nameplates render in the fallback and stay there.

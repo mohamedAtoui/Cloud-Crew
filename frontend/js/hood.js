@@ -4,7 +4,7 @@
 // room so the player can press Tab at any moment and see the actual call, the real
 // resource it touched, which service account acted, and the measured milliseconds.
 
-import { objectiveForRoom } from './state.js';
+import { objectiveForRoom, state } from './state.js';
 
 const KEEP = 20;
 const byRoom = new Map();
@@ -59,7 +59,7 @@ function render(room) {
   el().innerHTML = `
     <div class="hood">
       <h1>UNDER THE HOOD &mdash; ${label}</h1>
-      <p class="sub">Every call below really happened. <b>Tab</b> or <b>Esc</b> to close.</p>
+      <p class="sub">${state.config?.demo ? 'SIMULATED fixtures. No Google Cloud calls occurred; shown fixture times are not cloud measurements.' : 'Every call below really happened.'} <b>Tab</b> or <b>Esc</b> to close.</p>
       ${lesson}
       ${body}
       ${docs}

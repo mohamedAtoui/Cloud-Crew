@@ -6,9 +6,10 @@ import ShipScene from './scenes/ShipScene.js';
 
 import * as hood from './hood.js';
 import * as mapscreen from './mapscreen.js';
-import { closePanel, isPanelOpen } from './panels/panel.js';
+import { closePanel, isPanelOpen, openPanel } from './panels/panel.js';
 import { hideSummary, isSummaryOpen, showBriefing, showSummary } from './panels/summary.js';
 import { state } from './state.js';
+import { ROOMS } from './shipmap.js';
 
 // Room panels register themselves on import.
 import './panels/reactor.js';
@@ -92,4 +93,13 @@ window.addEventListener('keydown', (e) => {
   if ((e.key === 'f' || e.key === 'F') && !typing && !isPanelOpen() && !isSummaryOpen()) {
     showSummary();
   }
+});
+
+// This preview entry exists only when the isolated fixture server says demo=true.
+window.addEventListener('cc:demo-reactor', () => {
+  if (!state.config?.demo || !window.cloudCrew.scene.isActive('Ship')) return;
+  state.room = 'reactor';
+  window.dispatchEvent(new Event('cc:room'));
+  closePanel();
+  openPanel(Object.values(ROOMS).find(room => room.id === 'reactor')); 
 });

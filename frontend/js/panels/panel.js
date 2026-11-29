@@ -13,7 +13,7 @@
 // intervals and Firestore listeners, and remounting on a tab click would leak them.
 
 import { esc } from '../hood.js';
-import { completeTask, isTaskDone, objectiveForRoom, taskKey } from '../state.js';
+import { completeTask, isTaskDone, objectiveForRoom, taskKey, state } from '../state.js';
 
 const root = () => document.getElementById('panel-root');
 
@@ -123,7 +123,7 @@ function tabs(objective) {
     ${hasBrief ? `
       <section class="pane pane-briefing" hidden>
         ${objective.concept ? `<h4 class="concept">${esc(objective.concept)}</h4>` : ''}
-        <p class="brief">${esc(collapse(objective.brief))}</p>
+        <p class="brief">${esc(collapse(state.config?.demo ? 'SIMULATED walkthrough: open Console, send a few fixture pings, then press Tab to inspect explicitly simulated traces. The production game teaches real autoscaling; this preview does not simulate or measure Cloud Run behavior.' : objective.brief))}</p>
         ${apiList(objective.apis)}
       </section>` : ''}
     ${docs.length ? `
@@ -146,7 +146,7 @@ function apiList(apis) {
   if (!apis || !apis.length) return '';
   return `
     <div class="apis">
-      <span class="k">really calls</span>
+      <span class="k">${state.config?.demo ? "production APIs (not called in this demo)" : "really calls"}</span>
       <ul>${apis.map((a) => `<li>${esc(a)}</li>`).join('')}</ul>
     </div>`;
 }

@@ -25,10 +25,10 @@ export default class LobbyScene extends Phaser.Scene {
       <div class="panel lobby">
         <header>
           <h2>CLOUD CREW</h2>
-          <span class="service">the ship is a real GCP project</span>
+          <span class="service">${state.config?.demo ? 'simulated walkthrough · no cloud calls' : 'the ship is a real GCP project'}</span>
         </header>
         <div class="body">
-          <p class="blurb">Every job here is a real Google Cloud operation. <b>Tab</b> shows you the call.</p>
+          <p class="blurb">${state.config?.demo ? 'This walkthrough uses local fixtures. No cloud operation occurs.' : 'Every job here is a real Google Cloud operation.'} <b>Tab</b> shows you the call.</p>
 
           <div class="lobby-cols">
             <section>
