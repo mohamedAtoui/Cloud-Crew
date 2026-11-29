@@ -13,7 +13,7 @@ MAX_BODY_BYTES = 64 * 1024
 MAX_AGE = timedelta(hours=2)
 LIMITS = {"requests": 256, "reactor_pings": 80, "document_rows": 10000,
           "resource_setups": 16, "cleanup_attempts": 24}
-CLEANUP_SUFFIXES = ("/comms/close", "/vault/close", "/database/finish")
+CLEANUP_SUFFIXES = ("/comms/close", "/vault/close", "/db/finish")
 
 
 class QuotaError(Exception):

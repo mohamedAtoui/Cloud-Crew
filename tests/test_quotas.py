@@ -29,6 +29,7 @@ def test_rows_and_cleanup_after_expiry():
     with pytest.raises(QuotaError):
         next_usage(expired, "/api/storage/crate", {}, NOW + timedelta(hours=3))
     assert next_usage(expired, "/api/comms/close", {}, NOW + timedelta(hours=3))["cleanup_attempts"] == 1
+    assert next_usage(expired, "/api/db/finish", {}, NOW + timedelta(hours=3))["cleanup_attempts"] == 1
 
 
 def test_middleware_blocks_before_task_and_preserves_body():
